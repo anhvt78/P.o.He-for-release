@@ -1,0 +1,350 @@
+# Bảng chỉ dẫn điều hành mặc định của nền tảng, phần khai bằng tệp (projects/executive_book.py đọc, projects/instruction_tables.py ghép với các dòng gốc).
+#   rows   dòng mặc định thêm (30/12/2026): điều hành theo chỉ thị, và các việc hệ thống tự mở thẻ mà trước đây chưa có dòng.
+#   steps  «Các bước làm» của từng dòng. Hệ thống ghép vào thẻ lúc mở thẻ. Viết chung cho mọi lần: số liệu, mã, lệnh và mẫu ghi của từng lần nằm ở thẻ.
+#          Một dòng giữ nhiều tình huống thì chia phần bằng tiêu đề trong ngoặc vuông, ví dụ «[Thêm vị trí]»; thẻ chỉ lấy phần của tình huống đó.
+# Công ty sửa ở trang «Sổ chỉ dẫn»; đừng sửa tệp này trên máy đang chạy, bản cập nhật sẽ ghi đè.
+rows:
+  - {code: NB-21, task: "Hậu kiểm nội dung tư vấn đã gửi", when: "Mỗi tuần, sau khi báo cáo đã gửi; không chặn và không duyệt trước khi gửi", doer: tuan_thu,
+     deliverable: "Báo cáo hậu kiểm: nội dung nào hứa kết quả, lộ dữ liệu, trái luật hoặc sai số; đề nghị đính chính; gửi thẳng Chủ tịch", deadline: {value: 1, unit: ngay}, cadence: "Hằng tuần",
+     next: [NB-31], next_when: "có sai lệch cần người sửa; không có thì không chuyển"}
+  # Điều hành theo chỉ thị của Chủ tịch
+  - {code: NB-36, task: "Mở việc chuyên môn theo chỉ thị của Chủ tịch", when: "Khi chỉ thị thuộc công việc chuyên môn của công ty", doer: ceo,
+     needs: "Quy trình khớp trong bảng chỉ dẫn chuyên môn; nguyên văn yêu cầu và hạn của Chủ tịch",
+     deliverable: "Việc được mở theo đúng quy trình đó và do phòng chủ trì làm. CEO không thêm, bớt bước, không đặt cách làm khác, không làm thay phòng. Thấy quy trình chưa hợp thì vẫn làm theo, rồi báo chỗ cần sửa theo NB-39",
+     deadline: {value: 1, unit: gio}, on_trouble: [NL-15]}
+  - {code: NB-37, task: "Theo dõi việc Chủ tịch giao, gỡ việc đang dừng", when: "Khi một việc của chỉ thị bị dừng, lỗi, sắp trễ hạn hoặc không còn ai giữ", doer: ceo, needs: "Bảng công việc của việc đó",
+     deliverable: "Trên thẻ ghi đủ năm ý: vì sao dừng, đang đợi ai, đã xong đến đâu, làm tiếp từ bước nào, ngày xem lại; kèm quyết định của CEO: gỡ, đổi người, lùi hạn hay dừng hẳn. Làm tiếp thì bắt đầu từ bước đang dở, không làm lại bước đã xong",
+     deadline: {value: 4, unit: gio}, on_trouble: [NL-01, NL-16]}
+  - {code: NB-38, task: "Báo kết quả chỉ thị cho Chủ tịch", when: "Khi việc đã xong, khi tắc mà CEO không gỡ được, hoặc khi biết chắc sẽ trễ hạn", doer: ceo,
+     deliverable: "Một tin ngắn: kết quả hoặc chỗ tắc; việc này đổi được gì cho công ty; Chủ tịch cần quyết gì, kèm phương án CEO khuyên. Không báo từng bước nhỏ", deadline: {value: 1, unit: gio}}
+  - {code: NB-39, task: "Giữ Sổ chỉ dẫn đúng với cách làm thật", when: "Khi Chủ tịch muốn đổi cách làm, khi một chỉ dẫn làm việc bị sai hoặc bị tắc, hoặc khi hai chỉ dẫn trái nhau", doer: ceo,
+     needs: "Việc cụ thể đã sai hoặc tắc, làm bằng chứng",
+     deliverable: "Bảng điều hành và bảng ngoại lệ: CEO tự soạn bản chờ. Quy trình và sổ tay phòng: giao Nhân sự theo NB-06. Hướng dẫn cách làm: giao Đào tạo theo NB-10. Nêu rõ đang ghi gì, sai ở đâu, đổi thành gì",
+     deadline: {value: 1, unit: ngay}}
+  - {code: NB-40, task: "Quyết bản chờ của Sổ chỉ dẫn", when: "Khi bản chờ đã đủ người xác nhận", doer: ceo,
+     needs: "Kết luận rà của Tuân thủ; quyền ban hành Chủ tịch đang giao CEO. Thay đổi nhỏ là: tối đa 3 dòng, không thêm hay bớt bước, không đổi người soát, không đụng tới tiền, khách, quyền truy cập hay chốt an toàn",
+     deliverable: "Thay đổi nhỏ của quy trình, sổ tay phòng mà CEO đang có quyền: CEO ban hành rồi báo Chủ tịch. Còn lại, gồm mọi thay đổi ở bảng điều hành và bảng ngoại lệ: trình Chủ tịch kèm lời khuyên",
+     deadline: {value: 1, unit: ngay}}
+  # Việc hệ thống tự mở thẻ
+  - {code: NB-41, task: "Quyết phiếu thuộc nhóm Chủ tịch đã ủy quyền", when: "Khi có thẻ giao quyết một phiếu theo ủy quyền", doer: ceo, needs: "Ủy quyền còn hạn; bằng chứng trong thẻ",
+     deliverable: "Đồng ý, từ chối hoặc chuyển Chủ tịch, kèm căn cứ cụ thể", deadline: {value: 1, unit: gio}, on_trouble: [NL-01]}
+  - {code: NB-42, task: "Quyết phiếu ngoại lệ và chọn người soát thay", when: "Khi một việc đi ra ngoài đường thường và bảng ngoại lệ giao CEO quyết, hoặc khi một thẻ chưa có người soát hợp lệ", doer: ceo,
+     deliverable: "Một cách xử lý trong các cách ghi ở thẻ, hoặc tên người soát, kèm lý do", deadline: {value: 4, unit: gio}}
+  - {code: NB-43, task: "Theo dõi các quyết định thay Chủ tịch", when: "Khi Chủ tịch đảo lại một quyết định của CEO, hoặc khi trưởng phòng vừa quyết các việc nhỏ", doer: ceo,
+     deliverable: "Phần việc đã làm theo quyết định bị đảo được dừng hoặc gỡ; việc nhỏ nào bất thường thì báo Chủ tịch", deadline: {value: 8, unit: gio}}
+  - {code: NB-44, task: "Đề xuất và thực hiện cách xử lý theo hồ sơ năng lực", when: "Khi hồ sơ năng lực đánh dấu một nhân viên cần xem lại, hoặc khi cách xử lý đã được quyết", doer: nhan_su,
+     needs: "Phiếu kết quả và lý do trả về của các việc trong hồ sơ", deliverable: "Một đề xuất cách xử lý kèm lý do; đã được quyết thì thực hiện đúng cách đó", deadline: {value: 1, unit: ngay}}
+  - {code: NB-45, task: "Rà nhân viên chạy thử và đề nghị chuyển giai đoạn", when: "Mỗi tuần, và khi một nhân viên chạy thử đã đủ bằng chứng", doer: nhan_su, needs: "Số liệu và ngưỡng ghi trong thẻ",
+     deliverable: "Hồ sơ đề nghị một trang, hoặc báo cáo tuần: ai gần đủ, đang vướng gì, tối đa 3 việc ưu tiên", deadline: {value: 1, unit: ngay}}
+  - {code: NB-46, task: "Rà khớp vai trò của nhân viên", when: "Mỗi quý, khi có người mà thẻ vai trò lệch với việc thật", doer: nhan_su,
+     deliverable: "Kết luận cho từng người: giữ nguyên, sửa thẻ vai trò, chuyển phòng, gộp hoặc cho nghỉ; cần đổi thì nộp đề xuất", deadline: {value: 2, unit: ngay}}
+  - {code: NB-47, task: "Cập nhật kiến thức các vai khi Bộ cốt lõi công ty đổi", when: "Khi Chủ tịch vừa sửa Bộ cốt lõi", doer: dao_tao, needs: "Nội dung trước và sau khi đổi, ghi trong thẻ",
+     deliverable: "Đoạn «Bộ cốt lõi nghĩa là gì với việc của bạn» và bài nhập môn của các vai bị ảnh hưởng đã sửa; danh sách vai không ảnh hưởng", deadline: {value: 2, unit: ngay}}
+  - {code: NB-48, task: "Rà rủi ro một phiếu trước khi có người quyết", when: "Khi có phiếu cần Tuân thủ xem trước", doer: tuan_thu,
+     deliverable: "Kết luận đồng ý, từ chối hoặc chưa chắc, kèm quy tắc cụ thể bị vi phạm nếu có", deadline: {value: 1, unit: gio}}
+  - {code: NB-49, task: "Đọc báo cáo đối chiếu hằng ngày", when: "Khi bộ đối chiếu thấy việc thật khác Sổ chỉ dẫn", doer: tuan_thu,
+     deliverable: "Từng điều: làm trái chỉ dẫn, hay chỉ dẫn chưa phủ tới; đề nghị người lo", deadline: {value: 1, unit: ngay}}
+  - {code: NB-50, task: "Tham mưu chính sách từ số liệu thật", when: "Mỗi tuần, và khi một luật chặn mới đã theo dõi thử đủ", doer: tuan_thu,
+     deliverable: "Tối đa 3 đề xuất cải thiện, hoặc danh sách lần chặn nhầm của luật đang theo dõi thử; gửi thẳng Chủ tịch", deadline: {value: 1, unit: ngay}}
+  - {code: NB-51, task: "Rà quyền khi cơ cấu đổi", when: "Khi thêm, gỡ hoặc đổi một vị trí", doer: tuan_thu, deliverable: "Chỗ quyền rộng quá mức, còn sót hoặc chưa được chính sách phủ; đề xuất dọn", deadline: {value: 1, unit: ngay}}
+  - {code: NB-52, task: "Chuẩn bị vận hành khi cơ cấu đổi", when: "Khi thêm, gỡ hoặc đổi một vị trí", doer: van_hanh, deliverable: "Danh sách thứ còn thiếu để vị trí đó làm việc được, hoặc thứ còn sót sau khi gỡ", deadline: {value: 1, unit: ngay}}
+  - {code: NB-53, task: "Đối chiếu hồ sơ khi cơ cấu đổi", when: "Khi thêm, gỡ hoặc đổi một vị trí", doer: kiem_toan, deliverable: "Từng mục khớp hoặc lệch giữa sổ nhân sự và hồ sơ làm việc thật, kèm bằng chứng", deadline: {value: 1, unit: ngay}}
+  - {code: NB-54, task: "Kiểm chéo một sự cố được chuyển tới", when: "Khi bảng thẩm quyền sự cố báo cho Tuân thủ hoặc Kiểm toán", doer: tuan_thu,
+     deliverable: "Sự việc có thật hay báo nhầm, kèm bằng chứng; điều Chủ tịch cần biết", deadline: {value: 4, unit: gio}}
+  - {code: NB-55, task: "Xác nhận nội dung nghề của bản chỉ dẫn đang chờ ban hành", when: "Khi quy trình hoặc sổ tay phòng có phần do phòng mình làm sắp ban hành", doer: truong_phong,
+     deliverable: "Xác nhận kèm một câu nhận xét, hoặc dòng nào sai và cần sửa thế nào", deadline: {value: 1, unit: ngay}}
+  - {code: NB-56, task: "Xử lý việc phát sinh từ cuộc họp", when: "Khi nhân viên của mình tham gia họp kém, hoặc khi một cuộc họp sự cố bị đứng", doer: truong_phong,
+     deliverable: "Nguyên nhân và đề xuất; không tự đổi cấu hình, không tự đóng hay huỷ cuộc họp", deadline: {value: 1, unit: ngay}}
+  - {code: NB-57, task: "Gỡ việc của phòng đang kẹt", when: "Khi một sự cố được chuyển tới trưởng phòng, hoặc khi một bước đã quá gấp đôi hạn", doer: truong_phong,
+     deliverable: "Quyết định gỡ vướng, đổi người hoặc chuyển lên trên, ghi trên thẻ", deadline: {value: 4, unit: gio}}
+  - {code: NB-58, task: "Thực hiện bài học đã duyệt sau họp rút kinh nghiệm", when: "Khi một bài học đã được duyệt và giao người làm", doer: nguoi_lam,
+     deliverable: "Đề xuất hoặc bản chờ đã nộp; ghi rõ đã đổi gì và ở đâu", deadline: {value: 2, unit: ngay}}
+
+steps:
+  NB-01: |
+    1. Nhắc lại cách hiểu trong một, hai câu. Chỉ hỏi lại khi có hai cách hiểu dẫn tới hai kết quả khác nhau.
+    2. Phân loại: câu hỏi thì trả lời ngay; việc chuyên môn thì mở theo quy trình của việc đó; việc điều hành thì giao đúng vai ghi ở bảng này; không khớp dòng nào thì chọn phòng.
+    3. Mỗi phần việc ghi rõ người nhận, kết quả cần có, hạn, kèm nguyên văn yêu cầu của Chủ tịch.
+    4. Báo lại Chủ tịch: đã giao ai, khi nào xong. Theo tới khi có kết quả.
+  NB-03: |
+    1. Đọc lý do của cả hai bên và việc bị ảnh hưởng. Không nghe một bên.
+    2. Chọn một trong ba cách: theo bên này, theo bên kia, hoặc cách dung hoà; ưu tiên cách ít ảnh hưởng tới khách và hạn đang chạy.
+    3. Ghi lý do rõ để hai bên làm tiếp được ngay, và ai làm phần nào.
+    4. Phòng Điều hành là một bên, hoặc một bên là Tuân thủ hay Kiểm toán đang phủ quyết: không quyết, để việc tự lên Chủ tịch.
+  NB-04: |
+    1. Viết bản tóm tắt tuần một trang cho Chủ tịch: điều đã làm được, điều đang kẹt và vì sao, điều cần Chủ tịch quyết.
+    2. Chỉ dùng số liệu trong thẻ và dữ liệu tự đọc được; điều gì không biết thì nói là không biết.
+    3. Không tự duyệt chi tiêu hay thay đổi cơ cấu; chỉ đề xuất.
+  NB-05: |
+    [Kế hoạch tuần]
+    1. Chọn tối đa 3–5 ưu tiên của tuần, mỗi ưu tiên gắn với một mục tiêu có mã (không có mục tiêu thì nói rõ, không bịa).
+    2. Chia mỗi ưu tiên thành việc cụ thể và giao đúng trưởng phòng hoặc nhân viên bằng kanban_create, tối đa 5 thẻ cho một kế hoạch. Thẻ ghi rõ mã mục tiêu, kết quả cần có, người nhận. Bỏ qua việc đã có thẻ chưa xong. Không giao thêm cho người đang bị chặn nhiều hoặc quá tải.
+    3. Việc cần Chủ tịch quyết hoặc cần chi tiền thì không tự làm, ghi vào mục «cần Chủ tịch quyết».
+    4. Hoàn tất thẻ bằng bản kế hoạch một trang: ưu tiên, thẻ đã giao, rủi ro, điều cần Chủ tịch quyết. Không giao thẻ nào thì nói rõ vì sao.
+    [Kế hoạch tháng]
+    1. Tóm tắt tháng qua trong 5 dòng: đã đạt gì so với mục tiêu, kẹt ở đâu và vì sao.
+    2. Đặt 3–5 ưu tiên cho tháng tới, mỗi cái gắn mã mục tiêu, người chủ trì, kết quả đo được. Mục tiêu mới hoặc đổi mục tiêu chỉ đề xuất cho Chủ tịch, không tự sửa cây mục tiêu.
+    3. Giao việc đầu tháng cho trưởng phòng bằng kanban_create, tối đa 5 thẻ, chỉ những việc chưa có thẻ.
+    4. Hoàn tất thẻ bằng bản kế hoạch tháng một trang: các thẻ đã giao và điều cần Chủ tịch quyết.
+  NB-06: |
+    1. Xem sổ tay của phòng nhận việc đã có chuỗi việc phủ bước mới chưa.
+    2. Chưa có thì nộp bản chờ thêm chuỗi việc, ghi vai làm từng phần, có xác nhận của trưởng phòng.
+    3. Không cần thêm thì ghi rõ vì sao rồi đóng thẻ.
+  NB-07: |
+    [Quy trình]
+    1. Xem mỗi bước có người đủ sức làm, đúng vai không.
+    2. Bước chưa có người: đề xuất tuyển hoặc chỉ định để Chủ tịch duyệt. Không tự đổi cơ cấu.
+    3. Đủ người, đúng vai thì xác nhận bằng công cụ ghi ở thẻ; ghi kết luận rồi đóng thẻ.
+    [Sổ tay phòng]
+    1. Xem mỗi phần việc có người đúng chức năng theo thẻ vai trò, và không dồn quá nhiều phần vào một người.
+    2. Phần việc chưa có người: đề xuất tuyển hoặc chỉ định để Chủ tịch duyệt. Không tự đổi cơ cấu.
+    3. Sổ tay cần sửa thì nộp bản chờ mới.
+    4. Đủ người, đúng vai thì xác nhận bằng công cụ ghi ở thẻ; ghi kết luận rồi đóng thẻ.
+  NB-08: |
+    [Thêm vị trí]
+    1. Rà thẻ vai trò của vị trí mới: mục tiêu, quyền hạn, chỉ tiêu đã đủ và đúng với phòng chưa; thiếu thì soạn bản nháp bổ sung.
+    2. Xem quy tắc chính sách theo phòng hoặc vai đã phủ vị trí này chưa; chưa thì tạo gợi ý chính sách để Chủ tịch duyệt.
+    3. Đề xuất mức ngân sách dựa trên các vai tương tự trong phòng.
+    4. Giao một việc nhỏ đúng chuyên môn, xem kết quả có đạt không và ghi lại.
+    5. Khi đủ bằng chứng theo ngưỡng ghi trong thẻ thì đề xuất Chủ tịch cho làm việc độc lập.
+    [Gỡ vị trí]
+    1. Xác nhận các việc đã chuyển đang được người nhận xử lý; xử lý các việc chưa chuyển được.
+    2. Kiểm tra cấp dưới của vị trí này đã về cấp trên mới chưa.
+    3. Tìm những nơi còn nhắc tới vị trí này (người phụ trách cảnh báo, lịch họp, mục tiêu) và đề xuất sửa.
+    [Đổi vị trí]
+    1. Cập nhật thẻ vai trò và chỉ tiêu cho khớp (bản nháp).
+    2. Xem chính sách và ngân sách còn phù hợp với phòng, vai mới không; đề xuất chỉnh nếu cần.
+  NB-10: |
+    1. Rà hướng dẫn cách làm của từng bước, từng phần việc: cách làm, tiêu chí đạt, lỗi hay gặp.
+    2. Thiếu hoặc cần sửa thì nộp bản chờ bằng công cụ ghi ở thẻ, gắn vào đúng bước, đúng phần. Chủ tịch ban hành; nhân viên chỉ nhận hướng dẫn của phần mình.
+    3. Kiến thức nền chung của một người, không gắn bước nào, thì nộp bằng gói kiến thức. Không sửa SOUL.md hay MEMORY.md của ai.
+    4. Không cần sửa gì thì ghi rõ và đóng thẻ.
+  NB-12: |
+    [Kèm sau bài nhập môn]
+    1. Tìm đúng chỗ gây sai: gói kiến thức của vai, đoạn «Bộ cốt lõi nghĩa là gì với việc của bạn», hay hướng dẫn cách làm.
+    2. Sửa chỗ đó, hoặc thêm ví dụ; ghi vào thẻ đã sửa ở đâu.
+    [Kèm khi làm chưa đạt]
+    1. Tìm nguyên nhân gốc của các lỗi trong thẻ, đối chiếu với kết luận họp rút kinh nghiệm và dấu vết phối hợp nếu có. Không đoán ngoài số liệu; thiếu dữ liệu thì nói rõ là thiếu.
+    2. Soạn bản nháp gói kiến thức nền mới nhắm đúng các lỗi đó, giữ phần còn đúng của gói cũ.
+    3. Gửi bằng đề xuất thay đổi cơ cấu có trường ghi ở thẻ để Chủ tịch duyệt; duyệt xong nội dung tự tới nhân viên.
+    4. Ghi nguyên nhân gốc và nội dung đề xuất vào thẻ.
+  NB-14: |
+    [Thêm vị trí]
+    1. Tìm tài liệu và cách làm tốt cho vai này, ghi rõ nguồn, tóm tắt trong tối đa một trang.
+    2. Soạn bản nháp gói kiến thức nền cho vị trí mới, gửi bằng đề xuất thay đổi cơ cấu có trường ghi ở thẻ để Chủ tịch duyệt.
+    3. Soạn bản tóm tắt ngắn cho người quản lý và đồng nghiệp cùng phòng: vị trí mới làm gì, bàn giao và phối hợp thế nào.
+    [Đổi vị trí]
+    1. Xác định kiến thức mới mà vai này cần, tìm tài liệu phù hợp, ghi rõ nguồn.
+    2. Soạn bản nháp gói kiến thức cập nhật để Chủ tịch duyệt; báo người quản lý và đồng nghiệp cùng phòng về thay đổi.
+  NB-15: |
+    1. Xem đoạn có khớp vai và quyền của vai không: bảng nào áp cho vai, đọc phần nào.
+    2. Khớp thì xác nhận bằng công cụ ghi ở thẻ kèm một câu nhận xét; chưa khớp thì ghi rõ chỗ sai để Đào tạo sửa.
+  NB-16: |
+    1. Với mỗi thẻ được chọn: đọc kết quả và tệp đính kèm, kiểm các con số, mã thẻ, tên tệp và khẳng định trong tóm tắt có khớp dữ liệu thật không. Đọc dữ liệu, không đoán.
+    2. So phiếu kết quả với tệp và nguồn thật: tệp có thật và đúng nội dung; số lấy từ mạng thì mở đúng nguồn xem có khớp. Bộ đối chiếu hằng ngày đã bắt các chỗ hệ thống kiểm được; phần này là chỗ hệ thống không kiểm được.
+    3. Ghi kết luận từng thẻ kèm bằng chứng. Kết luận vào hồ sơ năng lực của người làm; Nhân sự xem và đề xuất cách xử lý.
+    4. Có lệch nghiêm trọng thì báo Chủ tịch. Chỉ giám sát: không tự sửa, không trả lại, không duyệt thẻ của người khác.
+  NB-17: |
+    1. Đối chiếu số liệu với ngân sách và với việc đã làm: khoản nào cao bất thường so với kết quả, vụ nào tốn hơn hẳn các vụ cùng loại.
+    2. Ghi rõ từng điểm đáng ngờ, kèm số liệu. Chỉ lo tiền, không chấm chất lượng công việc (việc đó của Tuân thủ).
+    3. Có điều nghiêm trọng thì báo Chủ tịch. Không tự dừng chi, không tự sửa hạn mức.
+  NB-18: |
+    [Nhà cung cấp AI]
+    1. Xem trạng thái thật: nhà cung cấp nào, dừng từ lúc nào, bao nhiêu thẻ đã dừng hoặc đã mở lại, lần thử gần nhất.
+    2. Kiểm chứng việc đã chạy lại thật: thẻ trên các bảng có chạy và hoàn tất không. Thẻ vẫn kẹt vì lý do khác thì xử lý như một sự cố thường.
+    3. Thẻ gấp của phòng nào đang chờ thì nêu rõ trong tóm tắt để trưởng phòng và CEO ưu tiên.
+    4. Chủ tịch đã được báo; chỉ báo thêm khi có hậu quả mới.
+    [Ổ đĩa]
+    1. Xem thứ gì chiếm chỗ: nhật ký, bản sao lưu cũ đã có ngoài hệ thống, tệp tạm.
+    2. Dọn trong danh mục được phép. Không xoá nhật ký hay bản sao lưu chưa có bản khác.
+    3. Ghi kết quả vào thẻ: đã dọn gì, còn trống bao nhiêu.
+    [Sao lưu]
+    1. Tìm nguyên nhân: chỗ trống ổ đĩa, tệp bị khoá, nơi nhận, kết nối tới nơi nhận.
+    2. Xử lý trong danh mục được phép, rồi ghi kết quả vào thẻ. Hệ thống tự thử lại theo lịch.
+    [Phục hồi thử]
+    1. Phục hồi thử bản này trên máy thử theo cách khôi phục thật. Không phục hồi lên máy đang chạy (Chủ tịch duyệt riêng).
+    2. Mở trang công ty xem dữ liệu đúng, rồi ghi kết quả vào thẻ.
+    [Tệp lệnh tự tắt]
+    1. Xem vì sao tệp lệnh hỏng.
+    2. Báo người viết sửa và nộp bản mới; ghi nguyên nhân vào thẻ.
+  NB-19: |
+    1. Tìm nguyên nhân gốc của từng đợt sự cố, từng việc bị chặn (đọc nhật ký thật, không đoán); phân loại: hạ tầng, cấu hình, hay lỗi của nhân viên AI.
+    2. Nêu việc nào cần Chủ tịch hoặc người có quyền xử lý, ví dụ khởi động lại dịch vụ. Không tự thay đổi hệ thống trong thẻ này.
+    3. Kỳ qua không có sự cố thì ghi ngắn «bình thường» kèm số liệu.
+  NB-20: |
+    1. Phiếu chưa có thẻ rà soát: nêu rõ trong thẻ này vì đây là chỗ hở Chủ tịch cần biết, và rà nội dung phiếu theo hiến pháp công ty. Kết luận chính thức chỉ ghi qua thẻ rà soát do hệ thống giao.
+    2. Phiếu đã có thẻ mà chưa xong: xem vì sao (bị chặn, thiếu thông tin) và báo.
+    3. Báo cáo ngắn: phiếu nào cần Chủ tịch xử lý trước và vì sao.
+  NB-21: |
+    1. Với mỗi thẻ: đọc kết quả cuối đã gửi, đối chiếu các mẫu vi phạm trong hồ sơ vai của mình: hứa hoặc bảo đảm kết quả; thiếu dòng rủi ro chính; lộ thông tin cá nhân của người khác; hướng dẫn trái luật.
+    2. Ghi từng thẻ: ĐẠT, CÓ VI PHẠM (nêu câu nào, trái chính sách nào), hoặc KHÔNG KIỂM CHỨNG ĐƯỢC.
+    3. Vi phạm nghiêm trọng thì báo Chủ tịch. Không sửa, không trả lại, không viết lại nội dung của người khác.
+  NB-23: |
+    1. Viết chẩn đoán cơ cấu tối đa một trang: mẫu hình lặp lại, phòng quá tải hoặc nhàn rỗi, nhân viên cần đào tạo lại hay đổi vai, vai hoặc phòng nên thêm, gộp, tách. Chỉ dựa vào số liệu trong thẻ; thiếu dữ liệu thì nói thiếu.
+    2. Gửi chẩn đoán cho Chủ tịch bằng công cụ ghi ở thẻ.
+    3. Không tự đổi cơ cấu: đề xuất cụ thể do Nhân sự nộp và Chủ tịch duyệt. Nên có đề xuất thì nói rõ để Chủ tịch giao cho Nhân sự.
+    4. Hoàn tất thẻ bằng tóm tắt chẩn đoán.
+  NB-26: |
+    1. Xem thẻ sự cố cùng loại đã đóng gần nhất; cùng nguyên nhân thì chỉ kiểm điều mới.
+    2. Đọc để kiểm chứng sự cố còn không và tìm nguyên nhân: trạng thái dịch vụ, nhật ký, thẻ đang kẹt, trang «Tình trạng hệ thống». Không ghi cơ sở dữ liệu, không tự gõ lệnh dừng hay khởi động dịch vụ.
+    3. Lỗi hệ thống thông thường nằm trong danh sách được phép của thẻ: tự khắc phục bằng công cụ, đúng số lần ghi ở thẻ.
+    4. Nguyên nhân chưa rõ, tái diễn từ lần thứ hai, vượt thẩm quyền, ảnh hưởng nơi khác, có nguy cơ dừng công việc, là việc cần người quyết, hoặc tự khắc phục không xong: chuyển đúng người bằng công cụ ghi ở thẻ. Công cụ báo Chủ tịch một lần, đừng báo riêng qua CEO, đừng gửi lặp.
+    5. Việc chỉ Chủ tịch hoặc người quản trị làm được (câu lệnh trên máy chủ, hết tiền nhà cung cấp, cấp quyền): gửi Chủ tịch một tin dễ hiểu, 3–6 câu. Cùng nguyên nhân đã báo rồi thì không gửi thêm.
+    6. Hoàn tất thẻ: nguyên nhân, việc đã làm, đã chuyển ai, việc nào của công ty bị ảnh hưởng.
+  NB-33: |
+    1. Xem gói thông tin; kiểm chứng bằng cách đọc thẻ liên quan, bình luận, lịch sử.
+    2. Việc trong thẩm quyền của mình: quyết, rồi giao việc hoặc trả lời người liên quan bằng bình luận hoặc thẻ, đúng tuyến báo cáo. Nói rõ việc nào chờ, việc nào đổi người, việc nào lùi hạn.
+    3. Vượt thẩm quyền: nêu rõ trong tóm tắt phần cần Chủ tịch quyết, kèm phương án khuyên chọn.
+    4. Hoàn tất thẻ: đã làm gì, còn gì cần Chủ tịch.
+  NB-34: |
+    1. Xem vụ hoặc phòng này còn việc gì, việc nào bắt buộc, việc nào cắt bớt hoặc hoãn được.
+    2. Chọn: giảm, hoãn, hoặc chuẩn bị xin duyệt chi thêm. Không tự nâng hạn mức.
+    3. Ghi vào thẻ: việc giảm, việc hoãn, việc giữ và số tiền tiết kiệm được.
+  NB-35: |
+    1. Đọc các lần báo sai ghi trong thẻ, cài đặt ngưỡng của loại đó và dữ liệu mà cảnh báo đọc.
+    2. Tìm một nguyên nhân chung, không xử lý lại từng cảnh báo.
+    3. Do cấu hình hoặc dữ liệu cũ: chỉnh trong đúng quyền đang có, vượt quyền thì đề xuất.
+    4. Do phần mềm: chỉ rõ chỗ sai và cách sửa đề xuất, theo cách công ty cho phép với mã nguồn.
+  NB-37: |
+    1. Mở Bảng công việc hoặc thẻ đang chờ, xem vì sao dừng và ai đang giữ.
+    2. Gỡ chỗ kẹt, hoặc giao người khác làm tiếp từ bước đang dở; không làm lại bước đã xong.
+    3. Có khách đang chờ thì ưu tiên để khách có câu trả lời. Không chuyển lý do hay chuyện nội bộ cho khách.
+    4. Không gỡ được thì báo cấp trên kèm lý do và cách khuyên chọn.
+  NB-39: |
+    [Bản mới kém bản cũ]
+    1. Xem vì sao bản mới kém bản cũ. Có lý do riêng (việc khó hơn, khách khác) thì ghi rõ.
+    2. Đề xuất một trong hai: trả về bản cũ, hoặc sửa tiếp bản mới.
+    3. Cách nào cũng đi đường soạn, xác nhận, ban hành; hệ thống không tự đổi.
+    [Ngoại lệ lặp lại]
+    1. Lặp lại nghĩa là chỉ dẫn sai, không còn là ngoại lệ. Xem lại dòng chỉ dẫn ở chỗ đó: bước, người, hạn, cách làm.
+    2. Đề xuất sửa theo đường soạn, xác nhận, ban hành.
+    [Bước không khớp quy trình]
+    1. Xem từng vụ: chuyển sang quy trình mới (chủ quy trình chuyển, ghi lý do), hoặc coi là việc ngoài quy trình.
+    2. Ghi kết luận từng vụ rồi đóng thẻ.
+  NB-41: |
+    1. Đọc kỹ bằng chứng; cần thì tự kiểm thêm bằng công cụ đọc dữ liệu.
+    2. Phiếu xin dùng công cụ thì xét năm điều: đúng người giữ thẻ; việc xin làm khớp thẻ; chỉ ghi trong thư mục của việc đó; không xoá, không gửi ra ngoài; không chứa khoá hay mật khẩu. Sai một điều thì từ chối.
+    3. Đủ căn cứ thì đồng ý hoặc từ chối, ghi lý do cụ thể. Không chắc, thiếu bằng chứng hoặc thấy bất thường thì chuyển Chủ tịch, đừng đoán.
+  NB-42: |
+    [Phiếu ngoại lệ]
+    1. Đọc tình huống và các cách xử lý ghi ở thẻ; xem việc đang dừng hay vẫn chạy.
+    2. Chọn một cách, ghi lý do. Người làm bước gây ra ngoại lệ không được quyết.
+    [Chọn người soát]
+    1. Chọn người soát trong danh sách ở thẻ, không tự soát. Nên chọn trưởng một phòng có loại việc này, hoặc người trong phòng hiểu việc mà không làm phần này.
+    2. Danh sách trống thì đề xuất Nhân sự tuyển, hoặc báo Chủ tịch.
+  NB-43: |
+    [Quyết định bị đảo]
+    1. Tìm những gì đã làm theo quyết định đó.
+    2. Dừng hoặc gỡ lại, rồi ghi kết quả vào thẻ.
+    [Việc nhỏ đã quyết]
+    1. Đọc để nắm. Thấy bất thường thì báo Chủ tịch, không thì hoàn tất thẻ.
+  NB-44: |
+    [Đề xuất cách xử lý]
+    1. Xem lại việc thật: phiếu kết quả, lý do trả về. Người nhận việc khó hơn thì bị trả về nhiều hơn, nói rõ bối cảnh.
+    2. Lặp lỗi sau khi đã sửa thường là sửa chưa đúng chỗ, có khi lỗi ở quy trình.
+    3. Đề xuất một cách xử lý kèm lý do. Chỉ đề xuất, không tự áp dụng.
+    [Thực hiện cách đã quyết]
+    1. Đổi mô hình AI: nộp đề xuất theo đường đổi nhân sự; đổi xong hệ thống tự đo lại từ đầu.
+    2. Chuyển việc: sửa người làm ở bảng chỉ dẫn hoặc sổ tay phòng qua bản chờ, hoặc nộp đề xuất đổi vai.
+    3. Sửa quy trình: làm việc với chủ quy trình, sửa dòng gây lệch theo đường soạn, xác nhận, ban hành.
+  NB-45: |
+    [Đủ bằng chứng]
+    1. Đối chiếu số liệu trong thẻ với dữ liệu thật: việc đã xong, việc bị trả lại và lý do, phiếu xin phép bị từ chối.
+    2. Ghi rõ còn thiếu bước nào của trình hướng dẫn tiếp nhận, nhất là bài kiểm tra năng lực nếu chưa có bản ghi.
+    3. Soạn hồ sơ đề nghị một trang: nên hay chưa nên chuyển, số liệu, rủi ro còn lại, điều Chủ tịch hoặc Tuân thủ cần xác nhận. Chi tiết để ở tệp đính kèm.
+    4. Thấy số liệu chưa phản ánh đúng chất lượng (ít việc, soát hình thức) thì nói rõ và khuyên chưa chuyển.
+    [Rà hằng tuần]
+    1. Chỉ ra những người gần đủ điều kiện nhất và điều còn chặn từng người.
+    2. Người mới: nêu bước tiếp theo trong trình hướng dẫn và điều Chủ tịch cần quyết.
+    3. Đề xuất tối đa 3 việc ưu tiên. Không đòi chuyển giai đoạn khi số liệu chưa đủ.
+  NB-46: |
+    1. Người có dấu hiệu cụ thể: kết luận một trong các cách giữ nguyên, sửa thẻ vai trò, chuyển phòng, gộp với vai khác, cho nghỉ; kèm lý do ngắn dựa trên số liệu.
+    2. Người chưa có việc: chỉ nêu vai nào nên được giao việc hoặc nên gộp. Dấu hiệu chỉ là gợi ý, chưa phải kết luận.
+    3. Cần đổi thì nộp đề xuất thay đổi cơ cấu, khai đủ mẫu 6 mục; Chủ tịch duyệt. Không tự đổi gì.
+  NB-47: |
+    1. Với mỗi vai bị ảnh hưởng, sửa đoạn «Bộ cốt lõi này nghĩa là gì với việc của bạn» trong gói kiến thức của vai.
+    2. Xem lại bài nhập môn của các vai đó: tình huống hay đáp án nào còn theo bản cũ thì sửa, qua đường bản nháp như mọi bài.
+    3. Ghi vào thẻ danh sách vai đã cập nhật và vai không bị ảnh hưởng, kèm lý do ngắn.
+    4. Thấy chỗ khó hiểu hay mâu thuẫn thì ghi vào thẻ để CEO trình Chủ tịch. Còn thẻ cập nhật trước chưa xong thì làm theo bản mới nhất rồi đóng cả hai.
+  NB-48: |
+    1. Đối chiếu đề xuất với hiến pháp công ty, quy tắc nền tuân thủ và luật riêng của công ty.
+    2. Nêu rõ quy tắc cụ thể bị vi phạm nếu có. Không chắc thì ghi chưa chắc.
+    3. Chỉ rà rủi ro: không duyệt chi tiêu, không duyệt thay ai, không tự bỏ qua một phủ quyết.
+  NB-49: |
+    1. Đọc từng điều. Làm trái chỉ dẫn thì ghi vào thẻ để Nhân sự đề xuất cách xử lý và Đào tạo kèm.
+    2. Việc ngoài quy trình lặp lại thì đề xuất người giữ bảng thêm dòng mới, hoặc coi là ngoại lệ.
+    3. Bộ đối chiếu chỉ báo, không sửa gì; Tuân thủ cũng không tự sửa.
+  NB-50: |
+    [Tham mưu tuần]
+    1. Đọc số liệu, chọn tối đa 3 điều đáng cải thiện. Ví dụ: loại phiếu hay bị Chủ tịch quyết ngược thì cần tiêu chí rõ hơn; công cụ hay bị chặn thì nên sửa luật hay sửa thẻ vai trò; loại phiếu quá nhiều thì cân nhắc đổi chế độ.
+    2. Mỗi điều nêu: bằng chứng, đề xuất, rủi ro nếu làm, rủi ro nếu không làm.
+    3. Chỉ tham mưu: không tự đổi chính sách, ngưỡng, chế độ tự động hóa hay hiến pháp.
+    [Luật theo dõi thử]
+    1. Đọc danh sách «sẽ chặn» của luật và đánh dấu lần nào chặn nhầm.
+    2. Không có lần nào nhầm thì nói rõ để Chủ tịch cho bắt đầu chặn.
+  NB-51: |
+    [Thêm vị trí]
+    1. Đối chiếu quyền hạn của từng vị trí (hạn mức chi, việc bị cấm) với hiến pháp và chính sách công ty.
+    2. Xem các quyền phối hợp đã cấp có rộng quá mức cần thiết không.
+    3. Xem chính sách công cụ và ngân sách đã phủ các vị trí này chưa; nêu rõ chỗ hở hoặc nguy cơ.
+    [Gỡ vị trí]
+    1. Tìm quyền phối hợp, ngân sách, luật chính sách còn gắn riêng với vị trí đã gỡ; đề xuất dọn.
+    2. Kiểm tra không còn quyền nào của vị trí đó dùng được qua đường khác.
+    [Đổi vị trí]
+    1. Xem quyền hạn, quyền phối hợp và chính sách còn phù hợp với vị trí mới không.
+    2. Nêu rõ điểm vượt quyền hoặc nguy cơ.
+  NB-52: |
+    [Thêm vị trí]
+    1. Phòng của từng vị trí đã có bảng giao việc chưa; việc giao cho họ có chạy được không (xem thẻ gần nhất, nếu có).
+    2. Cấu hình giám sát đã phủ các phòng và vị trí này chưa.
+    3. Hồ sơ làm việc (thư mục hồ sơ, mô hình, khoá của nhà cung cấp) đã sẵn sàng chưa. Chỉ đọc, báo cái gì thiếu.
+    [Gỡ vị trí]
+    1. Tìm thẻ giao việc còn kẹt với vị trí đã gỡ, người phụ trách cảnh báo hoặc giám sát còn trỏ tới vị trí đó.
+    2. Xem còn tiến trình hoặc hồ sơ nào chạy cho vị trí đó không. Chỉ đọc, báo.
+    [Đổi vị trí]
+    1. Xem bảng giao việc và cấu hình giám sát theo phòng, người quản lý mới.
+    2. Việc đang mở của người này có nằm đúng bảng không.
+  NB-53: |
+    [Thêm vị trí]
+    1. Đối chiếu sổ nhân sự với hồ sơ làm việc thật của từng vị trí: mô hình, nội dung SOUL.md, người quản lý, phòng ban.
+    2. Ghi rõ từng chỗ KHỚP hoặc LỆCH kèm bằng chứng.
+    [Gỡ vị trí]
+    1. Xác nhận việc bàn giao nhất quán: việc đã chuyển, cấp dưới đã đổi người quản lý.
+    2. Ghi rõ chỗ nào còn lệch.
+    [Đổi vị trí]
+    1. Đối chiếu sổ nhân sự với hồ sơ thật: SOUL.md, mô hình, người quản lý, phòng.
+    2. Ghi KHỚP hoặc LỆCH kèm bằng chứng.
+  NB-54: |
+    1. Xem gói thông tin; kiểm chứng bằng cách đọc thẻ liên quan, bình luận, lịch sử.
+    2. Kết luận sự việc có thật hay báo nhầm, kèm bằng chứng. Chỉ giám sát: không giao việc, không sửa thay người khác.
+    3. Có điều Chủ tịch cần quyết thì nêu rõ trong tóm tắt thẻ.
+  NB-55: |
+    1. Đọc phần do phòng mình làm: việc ghi đúng việc thật, hạn làm được, mẫu phiếu đúng thứ người sau cần, người soát phù hợp.
+    2. Đúng thì xác nhận bằng công cụ ghi ở thẻ, kèm một câu nhận xét.
+    3. Chưa đúng thì không xác nhận: ghi rõ dòng nào sai và sửa thế nào để Nhân sự sửa bản chờ. Không tự sửa bảng chỉ dẫn.
+  NB-56: |
+    [Mức tham gia họp]
+    1. Xem các lượt phát biểu và việc họp quá hạn của nhân viên này; tìm nguyên nhân: thiếu dữ liệu, thiếu quyền, hay vai này không cần dự.
+    2. Đề xuất: chỉnh lời nhắc hoặc kiến thức nền, đưa vào đào tạo, hoặc bỏ khỏi danh sách dự họp loại này. Mọi thay đổi phải nộp đề xuất để người duyệt.
+    [Họp sự cố đứng]
+    1. Xem phiên họp vì sao đứng: thiếu người dự, người dự không phản hồi, hay lỗi hệ thống.
+    2. Liên hệ người còn thiếu, hoặc báo Chủ tịch để quyết có họp tiếp không.
+    3. Ghi kết quả vào thẻ. Không tự mở, đóng hay huỷ phiên họp.
+  NB-57: |
+    [Sự cố]
+    1. Xem gói thông tin; kiểm chứng bằng cách đọc thẻ liên quan, bình luận, lịch sử.
+    2. Việc trong thẩm quyền của mình: quyết, rồi giao việc hoặc trả lời người liên quan bằng bình luận hoặc thẻ, đúng tuyến báo cáo.
+    3. Vượt thẩm quyền: nêu rõ trong tóm tắt phần cần Chủ tịch quyết.
+    [Bước quá hạn]
+    1. Hỏi người làm đang vướng gì.
+    2. Gỡ vướng hoặc đổi người. Chưa xong thì phiếu sẽ vào hàng chờ của CEO.
+  NB-58: |
+    [Sửa quy trình, hướng dẫn]
+    1. Tìm đúng quy trình hoặc hướng dẫn đang gây ra vấn đề.
+    2. Soạn nội dung mới gọn, làm theo được, rồi nộp đề xuất qua công cụ sẵn có để người có thẩm quyền ban hành. Không tự sửa bản đang ban hành.
+    [Bổ sung nhân sự]
+    1. Nêu rõ vị trí còn thiếu, việc sẽ nhận, vì sao người hiện có không gánh được và chi phí ước tính.
+    2. Nộp đề xuất thay đổi cơ cấu để Chủ tịch duyệt. Không tự tạo nhân viên.
+    [Đổi mô hình AI]
+    1. Nêu rõ nhân viên nào, mô hình đang dùng và mô hình đề nghị, bằng chứng mô hình là nguyên nhân, chênh lệch chi phí.
+    2. Trình Chủ tịch duyệt. Không tự đổi mô hình.

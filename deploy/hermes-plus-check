@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Tên CŨ của poh-check (trước khi đổi tên sang PoHe) — chuyển nguyên tham số.
+exec "$(dirname "$(readlink -f "$0")")/poh-check" "$@"

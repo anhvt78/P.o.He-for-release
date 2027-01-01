@@ -1,0 +1,76 @@
+# Thẻ hệ thống tự mở thuộc dòng nào của Bảng chỉ dẫn điều hành (projects/executive_book.py, governance/coordination.py).
+# Cách làm và người làm nằm ở bảng, công ty sửa được trên màn hình; tệp này chỉ là danh mục các loại thẻ.
+#   key         biểu thức khớp từ đầu khoá của thẻ; loại khớp đầu tiên thắng
+#   row         dòng mặc định của nền tảng giữ loại thẻ này
+#   who         chỉ khớp khi người đang giữ thẻ có vai này (khoá sự cố dùng chung cho nhiều người nhận)
+#   doers       vai công ty được chọn ở ô «Ai làm»; bỏ trống = chỉ vai của dòng mặc định
+#   relational  người nhận do nơi khác quyết (trưởng phòng của việc, chủ quy trình, bảng thẩm quyền sự cố): ô «Ai làm» không đổi người nhận
+#   optional    việc có trang cài đặt riêng (người làm, nội dung thẻ): không có dòng mặc định; công ty có dòng cho việc đó thì chọn ở ô «Thẻ hệ thống tự mở»
+#   why         vì sao không đổi được người làm (hiện cho người soạn)
+cards:
+  # ── CEO
+  - {id: directive, label: "Chỉ thị Chủ tịch giao cho CEO", key: "comm:directive:", row: NB-01, who: [ceo], why: "Chủ tịch đã chọn CEO khi giao"}
+  - {id: conflict, label: "Hai phòng không thống nhất, cần CEO quyết", key: "conflict:.*:ceo$", row: NB-03, why: "chỉ CEO có quyền gỡ xung đột giữa hai phòng"}
+  - {id: ceo_weekly_summary, label: "Tóm tắt tuần gửi Chủ tịch", key: "duty:ceo_weekly_summary:", row: NB-04, doers: [ceo, nhan_su, dao_tao]}
+  - {id: ceo_plan, label: "Kế hoạch tuần, tháng", key: "duty:ceo_(weekly|monthly)_plan:", row: NB-05, why: "giao việc cho trưởng phòng là quyền của CEO"}
+  - {id: ceo_diagnosis, label: "Chẩn đoán cơ cấu theo quý", key: "duty:ceo_quarterly_diagnosis:", row: NB-23, why: "chỉ thẻ vai trò của CEO được gửi chẩn đoán cơ cấu cho Chủ tịch"}
+  - {id: budget_warn, label: "Ngân sách của một vụ sắp hết", key: "nl13_warn:", row: NB-34, why: "CEO là người giữ ngân sách"}
+  - {id: customer_wait, label: "Khách chờ quá lâu", key: "customer-wait:", row: NB-37, relational: true}
+  - {id: rule_effect, label: "Bản chỉ dẫn mới kém bản cũ", key: "rule_effect:", row: NB-39, relational: true}
+  - {id: exception_repeat, label: "Một ngoại lệ lặp lại nhiều lần", key: "exc_repeat:", row: NB-39, relational: true}
+  - {id: unknown_steps, label: "Bước đang làm không khớp quy trình nào", key: "conv_instruction_steps", row: NB-39, doers: [ceo, nhan_su]}
+  - {id: delegated_decision, label: "Phiếu thuộc nhóm đã ủy quyền", key: "(ceodec|deleg|competence_decide):", row: NB-41, why: "ủy quyền của Chủ tịch chỉ giao cho CEO"}
+  - {id: exception_ticket, label: "Phiếu ngoại lệ cần quyết", key: "exception:", row: NB-42, relational: true}
+  - {id: pick_reviewer, label: "Thẻ chưa có người soát hợp lệ", key: "review_wait:", row: NB-42, why: "chỉ CEO được chọn người soát thay"}
+  - {id: delegated_undo, label: "Chủ tịch đảo lại một quyết định", key: "delegated_undo:", row: NB-43, why: "ủy quyền của Chủ tịch chỉ giao cho CEO"}
+  - {id: lead_digest, label: "Việc nhỏ trưởng phòng đã quyết hôm trước", key: "lead_digest:", row: NB-43, why: "ủy quyền của Chủ tịch chỉ giao cho CEO"}
+  # ── Nhân sự
+  - {id: book_people, label: "Xác nhận đủ người trước khi ban hành", key: "(flow_hr|pb_hr):", row: NB-07, why: "chỉ Nhân sự có công cụ xác nhận đủ người, đúng vai"}
+  - {id: book_new_step, label: "Phòng nhận bước mới của một quy trình", key: "pb_newstep:", row: NB-06, why: "Nhân sự giữ sổ tay phòng"}
+  - {id: org_change_hr, label: "Hoàn thiện sau khi cơ cấu đổi (phần Nhân sự)", key: "org_adapt:.*:hr$", row: NB-08, doers: [nhan_su, dao_tao]}
+  - {id: reading_guide, label: "Xác nhận đoạn «cách đọc bảng» của một vai", key: "rg_hr:", row: NB-15, why: "chỉ Nhân sự có công cụ xác nhận đoạn này"}
+  - {id: competence_case, label: "Hồ sơ năng lực cần đề xuất hoặc thực hiện", key: "(competence|competence_do):", row: NB-44, relational: true}
+  - {id: lifecycle, label: "Nhân viên chạy thử: xét chuyển giai đoạn", key: "(lifecycle_ready|lifecycle_weekly):", row: NB-45, doers: [nhan_su, dao_tao]}
+  - {id: role_fit, label: "Rà khớp vai trò theo quý", key: "periodic_rolefit:", row: NB-46, doers: [nhan_su, dao_tao]}
+  # ── Đào tạo
+  - {id: book_guides, label: "Soạn hướng dẫn trước khi ban hành", key: "(flow_train|pb_train):", row: NB-10, why: "chỉ Đào tạo có công cụ nộp hướng dẫn cách làm"}
+  - {id: coaching, label: "Kèm nhân viên khi chất lượng giảm", key: "(quality_coach:|retro_coach:|intro_test:.*:coach$)", row: NB-12, doers: [dao_tao, nhan_su]}
+  - {id: org_change_training, label: "Chuẩn bị kiến thức sau khi cơ cấu đổi (phần Đào tạo)", key: "org_adapt:.*:training$", row: NB-14, doers: [dao_tao, nhan_su]}
+  - {id: core_set, label: "Bộ cốt lõi công ty vừa đổi", key: "core_set:", row: NB-47, doers: [dao_tao, nhan_su]}
+  # ── Tuân thủ
+  - {id: sampling, label: "Lấy mẫu việc đã xong", key: "duty:compliance_sampling:", row: NB-16, why: "khối giám sát làm việc độc lập với khối điều hành"}
+  - {id: t2_coverage, label: "Phiếu quan trọng chưa có kết luận", key: "duty:compliance_t2_coverage:", row: NB-20, why: "khối giám sát làm việc độc lập với khối điều hành"}
+  - {id: advice_review, label: "Hậu kiểm nội dung đã gửi khách", key: "duty:compliance_advice_postreview:", row: NB-21, why: "khối giám sát làm việc độc lập với khối điều hành"}
+  - {id: risk_review, label: "Rà rủi ro một phiếu trước khi quyết", key: "poclip:(compliance|delegated)-review:", row: NB-48, why: "khối giám sát làm việc độc lập với khối điều hành"}
+  - {id: reconcile, label: "Báo cáo đối chiếu hằng ngày", key: "reconcile:", row: NB-49, why: "khối giám sát làm việc độc lập với khối điều hành"}
+  - {id: policy_advice, label: "Tham mưu chính sách theo tuần", key: "periodic_compliance:", row: NB-50, why: "khối giám sát làm việc độc lập với khối điều hành"}
+  - {id: rule_trial, label: "Luật chặn mới đã theo dõi thử đủ", key: "rollout_ready:", row: NB-50, why: "khối giám sát làm việc độc lập với khối điều hành"}
+  - {id: org_change_compliance, label: "Rà quyền sau khi cơ cấu đổi", key: "org_adapt:(batch:compliance:|.*:compliance$)", row: NB-51, why: "khối giám sát làm việc độc lập với khối điều hành"}
+  # ── Kiểm toán
+  - {id: cost_review, label: "Rà chi phí định kỳ", key: "duty:audit_cost_review:", row: NB-17, why: "khối giám sát làm việc độc lập với khối điều hành"}
+  - {id: org_change_audit, label: "Đối chiếu hồ sơ sau khi cơ cấu đổi", key: "org_adapt:(batch:audit:|.*:audit$)", row: NB-53, why: "khối giám sát làm việc độc lập với khối điều hành"}
+  # ── Vận hành
+  - {id: provider, label: "Nhà cung cấp AI ngừng hoặc chạy lại", key: "opsresp:provider:", row: NB-18, who: [van_hanh], why: "chỉ Vận hành có công cụ xử lý hệ thống"}
+  - {id: disk, label: "Ổ đĩa sắp đầy", key: "disk_warn:", row: NB-18, why: "chỉ Vận hành có công cụ xử lý hệ thống"}
+  - {id: backup, label: "Sao lưu hỏng hoặc chưa chép ra ngoài", key: "(backup_failed|backup_offsite_failed):", row: NB-18, why: "chỉ Vận hành có công cụ xử lý hệ thống"}
+  - {id: restore_test, label: "Phục hồi thử bản sao lưu", key: "restore_test:", row: NB-18, why: "chỉ Vận hành có công cụ xử lý hệ thống"}
+  - {id: script_off, label: "Tệp lệnh tự tắt vì hỏng", key: "script_off:[^:]*:ops-agent:", row: NB-18, why: "chỉ Vận hành có công cụ xử lý hệ thống"}
+  - {id: infra_review, label: "Rà soát hạ tầng hằng tuần", key: "duty:ops_infra_review:", row: NB-19, why: "khối giám sát làm việc độc lập với khối điều hành"}
+  - {id: alert_cause, label: "Một loại cảnh báo hay báo nhầm", key: "alertfix:", row: NB-35, why: "chỉ Vận hành có công cụ xử lý hệ thống"}
+  - {id: org_change_ops, label: "Chuẩn bị vận hành sau khi cơ cấu đổi", key: "org_adapt:(batch:ops:|.*:ops$)", row: NB-52, why: "khối giám sát làm việc độc lập với khối điều hành"}
+  # ── Sự cố: bảng thẩm quyền sự cố chọn người nhận, mỗi người nhận theo dòng của vai mình
+  - {id: incident_ops, label: "Sự cố giao Vận hành", key: "(opsresp|incident|monitor):", row: NB-26, who: [van_hanh], why: "chỉ Vận hành có công cụ xử lý hệ thống"}
+  - {id: incident_ceo, label: "Sự cố chuyển tới CEO", key: "(opsresp|incident|monitor):", row: NB-33, who: [ceo], relational: true}
+  - {id: incident_watch, label: "Sự cố nhờ Tuân thủ, Kiểm toán kiểm chéo", key: "(opsresp|incident|monitor):", row: NB-54, who: [tuan_thu, kiem_toan], relational: true}
+  - {id: incident_lead, label: "Sự cố chuyển tới trưởng phòng", key: "(incident|monitor):", row: NB-57, relational: true}
+  # ── Trưởng phòng của việc
+  - {id: book_confirm, label: "Xác nhận nội dung nghề của bản chờ", key: "confirm_(flow|playbook):", row: NB-55, relational: true}
+  - {id: meeting_followup, label: "Việc sau họp: mức tham gia, họp sự cố đứng", key: "(meeting_participation|incident_escalation):", row: NB-56, relational: true}
+  - {id: meeting_lesson, label: "Bài học đã duyệt sau họp rút kinh nghiệm", key: "meeting_lesson:", row: NB-58, relational: true}
+  - {id: step_late, label: "Bước quá gấp đôi hạn", key: "nl01_lead:", row: NB-57, relational: true}
+  # ── Việc có trang cài đặt riêng
+  - {id: bulletin_approve, label: "Bản tin sáng chờ duyệt trước khi gửi", key: "bulletin[^:]*:.*:ceo", row: "", optional: true, relational: true}
+  - {id: opportunity_week, label: "Tóm tắt giả thuyết cơ hội trong tuần", key: "opportunity:week:", row: "", optional: true, relational: true}
+  # ── Thẻ tự nó đã đủ: bài kiểm tra, đáp án, tệp lệnh; không kèm dòng nào
+  - {id: plain, label: "Bài nhập môn, soát tệp lệnh, rà bước của quy trình", key: "(intro_test|script_review|script_return|script_off|poclip:signoff|pb):", row: ""}
+# Thẻ không khớp loại nào ở trên (người giao tay, nhân viên giao cho nhau, việc định kỳ công ty tự khai, việc sau họp): người làm tra bảng rồi tự nói thẻ thuộc dòng nào («THEO DÒNG: NB-xx»).

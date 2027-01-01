@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# poh-check — lệnh tự kiểm hệ thống PoHe
+#
+# Cách dùng (trên bản cài):
+#   /opt/poh/deploy/poh-check quota  --once --force --json --db /tmp/check/company.db
+#   /opt/poh/deploy/poh-check backup --once --force --db /tmp/check/company.db --backup-dir /tmp/check/backups
+#   /opt/poh/deploy/poh-check ops    --once --json --db /tmp/check/company.db
+#   /opt/poh/deploy/poh-check --help
+#
+# Cách dùng (trên máy dev, từ thư mục hermes+):
+#   ./deploy/poh-check quota --once --force --json --db /tmp/check/company.db
+#
+# Luôn dùng bản sao DB khi tự kiểm:
+#   sqlite3 /var/lib/poh/poclip.db ".backup /tmp/check/company.db"
+#
+# Xem thêm: poh-app/plugins/poh-poclip/docs/giam-sat-hoat-dong-lien-tuc.md
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+# Thư mục mã: máy mới «poh-app»; máy cài trước khi đổi tên vẫn là «hermes-agent-main».
+APP="$ROOT/poh-app"
+[ -d "$APP" ] || APP="$ROOT/hermes-agent-main"
+LAUNCHER="$APP/plugins/poh-poclip/selfcheck.py"
+
+if [ ! -f "$LAUNCHER" ]; then
+    echo "Lỗi: không tìm thấy launcher tại: $LAUNCHER" >&2
+    echo "Kiểm tra lại cấu trúc thư mục: ROOT=$ROOT phải chứa poh-app/plugins/poh-poclip/selfcheck.py (hoặc hermes-agent-main/… trên máy cũ)" >&2
+    exit 1
+fi
+
+PY="$APP/venv/bin/python"
+if [ ! -x "$PY" ]; then
+    PY="$(command -v python3 || true)"
+    if [ -z "$PY" ]; then
+        echo "Lỗi: không tìm thấy python3 trong PATH và không có venv tại $APP/venv" >&2
+        exit 1
+    fi
+fi
+
+exec "$PY" "$LAUNCHER" "$@"

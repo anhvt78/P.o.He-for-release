@@ -1,0 +1,6 @@
+name: poh-poclip
+version: "1.39.0"
+kind: backend
+description: "Enforce evaluate_tool_policy() trên tool call của agent do poh-poclip provision (deny-wins 8 lớp, map qua POHE_PROFILE). Chỉ can thiệp agent do poh-poclip quản lý — không ảnh hưởng agent/user khác."
+hooks:
+  - pre_tool_call

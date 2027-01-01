@@ -1,0 +1,15 @@
+{
+  "release_id": "2027.01.01-1",
+  "version": "0.21.7",
+  "source_commit": "f493d394eeda4e1bfb69a278323d1a741dc45025",
+  "source_branch": "doi-ten-poh-dot-1",
+  "created_at": "2027-01-01T22:46:31.368571+00:00",
+  "notes": "Bản Windows tạo và trò chuyện được với CEO, thêm trò chuyện trực tiếp giữa các nhân viên AI.\n- Windows: sửa lỗi màn hình khởi tạo không tạo và không trò chuyện được với CEO trên một số máy. Khi hãng AI từ chối khóa, màn hình báo rõ lý do.\n- Nhân viên AI có thể trò chuyện trực tiếp với nhau. Mặc định tắt; bật và chọn quy tắc ở Chính sách → Liên lạc giữa nhân viên, xem lại ở Quản trị → Lịch sử.\n- Nhân viên AI tìm lại được các cuộc trò chuyện trước của chính mình để hiểu ngữ cảnh.\n- Báo cáo tháng lập đúng ngày cuối tháng ghi rõ là tháng chưa kết thúc.\n- Lệnh, tên gọi và thông báo thống nhất theo tên PoHe; bản cài cũ vẫn cập nhật được như thường.",
+  "build": {
+    "kind": "compiled",
+    "python": "cp314",
+    "platform": "linux-x86_64",
+    "update_repo": "https://github.com/anhvt78/P.o.He-for-release.git",
+    "update_branch": "main"
+  }
+}
