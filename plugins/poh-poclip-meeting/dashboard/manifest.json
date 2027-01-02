@@ -1,0 +1,14 @@
+{
+  "name": "poh-poclip-meeting",
+  "label": "Phòng họp",
+  "labels": {"vi": "Phòng họp", "en": "Meeting Room"},
+  "description": "Convene agent/human meetings, watch sessions run, and manage the action items they produce (PoHe Part E) — reuses the /api/plugins/poh-poclip backend already mounted by the poh-poclip plugin.",
+  "icon": "MessageSquare",
+  "version": "1.39.0",
+  "tab": {
+    "path": "/meeting-room",
+    "position": "after:skills",
+    "hidden": true
+  },
+  "entry": "dist/index.js"
+}

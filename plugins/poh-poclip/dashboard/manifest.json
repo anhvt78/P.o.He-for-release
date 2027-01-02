@@ -1,0 +1,20 @@
+{
+  "name": "poh-poclip",
+  "label": "PoHe - Công ty",
+  "labels": {"vi": "PoHe - Công ty", "en": "PoHe - Company"},
+  "description": "Quản lý công ty AI: Approval Queue, Goal/Budget/Org Chart, Executive Dashboard, Genesis/Onboarding Wizard, Task Trace, API 3D — chạy in-process cùng poh-agent.",
+  "icon": "Building2",
+  "version": "1.40.0",
+  "tab": {
+    "path": "/poh-poclip",
+    "position": "end",
+    "pages": [
+      {"id": "work", "tab": "executive-dashboard", "icon": "LayoutDashboard", "label": "Điều hành", "labels": {"vi": "Điều hành", "en": "Management"}},
+      {"id": "organization", "tab": "org-chart", "icon": "IdCard", "label": "Nhân sự", "labels": {"vi": "Nhân sự", "en": "Staff"}},
+      {"id": "system", "tab": "monitoring", "icon": "SlidersHorizontal", "label": "Quản trị", "labels": {"vi": "Quản trị", "en": "Administration"}},
+      {"id": "notifications", "tab": "notifications", "icon": "Bell", "label": "Thông báo", "labels": {"vi": "Thông báo", "en": "Notifications"}}
+    ]
+  },
+  "entry": "dist/index.js",
+  "api": "plugin_api.py"
+}

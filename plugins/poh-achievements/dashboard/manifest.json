@@ -1,0 +1,12 @@
+{
+  "name": "poh-achievements",
+  "label": "Thành tích",
+  "labels": {"vi": "Thành tích", "en": "Achievements"},
+  "description": "Steam-style achievements for vibe coding and agentic P.O.H workflows.",
+  "icon": "Star",
+  "version": "0.4.0",
+  "tab": { "path": "/achievements", "position": "after:analytics", "hiddenByDefault": true },
+  "entry": "dist/index.js",
+  "css": "dist/style.css",
+  "api": "plugin_api.py"
+}

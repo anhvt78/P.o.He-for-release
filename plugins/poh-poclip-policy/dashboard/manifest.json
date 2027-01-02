@@ -1,0 +1,14 @@
+{
+  "name": "poh-poclip-policy",
+  "label": "Chính sách",
+  "labels": {"vi": "Chính sách", "en": "Policy"},
+  "description": "Cấu hình chính sách (Tool Policy / A2A Grants / Sandbox / Channel Bindings / Routing / Operations) của poh-poclip. Hiển thị ở menu trái, cùng nhóm với các trang của poh-poclip. Ngoài menu, vẫn vào được từ menu ⋮ → Policy config của trang Profiles (điều hướng tới /poh-poclip/policy?profile=<tên>) — khi không có ?profile thì mở PolicyConfig với profileFilter rỗng (xem tất cả).",
+  "icon": "ScrollText",
+  "version": "1.40.0",
+  "tab": {
+    "path": "/poh-poclip/policy",
+    "parent": "/poh-poclip",
+    "position": "before:notifications"
+  },
+  "entry": "dist/index.js"
+}

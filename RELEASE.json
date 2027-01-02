@@ -1,0 +1,15 @@
+{
+  "release_id": "2027.01.02-1",
+  "version": "0.21.7",
+  "source_commit": "029eb265bb57f23c3295d7d8f5650ea7aed29b89",
+  "source_branch": "doi-ten-poh-dot-1",
+  "created_at": "2027-01-02T06:42:30.692755+00:00",
+  "notes": "Phần lõi cũng được biên dịch; tên gọi trong phần mềm thống nhất theo PoHe.\n- Phần lõi của PoHe được phát hành ở dạng đã biên dịch, như phần còn lại.\n- Tên lệnh, thư mục và cài đặt đều theo tên PoHe, không còn nhận tên cũ. Máy cài bản 2027.01.01-1 cập nhật như thường; máy cài bản cũ hơn cần chuyển dữ liệu trước, không cập nhật thẳng.\n- Trang «Ủy quyền»: có ô «Tạo ủy quyền mới»; máy mở thẳng bảng điều khiển không còn bị ẩn nút giao quyền; ủy quyền đã hết hạn hiện rõ ngày.\n- Lệnh kiểm tra máy báo được lệnh tắt của nhân viên AI không còn tồn tại.\n- Lỗi khi chuẩn bị ngữ cảnh cho thẻ giao việc được ghi đúng nguyên nhân.\n- Máy không bật đăng nhập (ví dụ bản cài Windows): người mở trang ngay trên máy có đủ quyền Chủ tịch ở mọi trang; trước đây nhiều nút ở các trang xung đột, quy trình, dự án, chuyển đổi, tin bị giữ và sao lưu bị coi là chỉ xem.\n- Cổng quyền của phần mở rộng cài thêm nhận đúng phần mở rộng đang gọi khi chạy bản đã biên dịch.",
+  "build": {
+    "kind": "compiled",
+    "python": "cp314",
+    "platform": "linux-x86_64",
+    "update_repo": "https://github.com/anhvt78/P.o.He-for-release.git",
+    "update_branch": "main"
+  }
+}

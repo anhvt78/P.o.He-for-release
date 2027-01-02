@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 2,
+  "commit": "029eb265bb57f23c3295d7d8f5650ea7aed29b89",
+  "commitDate": 1798872091,
+  "branch": "doi-ten-poh-dot-1",
+  "builtAt": "2027-01-02T06:42:30.591185+00:00",
+  "dirty": false,
+  "source": "local",
+  "distribution": null,
+  "updateMechanism": "external",
+  "baseVersion": "0.21.7",
+  "displayVersion": "0.21.7",
+  "distance": 0,
+  "payload": "bootstrap",
+  "tag": null
+}
